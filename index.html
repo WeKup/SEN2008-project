@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JS-Shield Demo</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="js-shield.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>DOM XSS Vulnerability Demo</h2>
+
+    <label>Enter XSS payload:</label>
+
+    <input
+    type="text"
+    id="userInput"
+    value="&lt;img src='x.jpg' onerror='alert(&quot;DOM XSS&quot;)'&gt;"
+>
+
+    <div class="buttons">
+
+        <button class="vulnerable" onclick="executeVulnerableCode()">
+            Execute (NO Protection)
+        </button>
+
+        <button class="secure" onclick="executeSecureCode()">
+            Execute (JS-Shield)
+        </button>
+
+    </div>
+
+    <div id="outputArea" class="box">
+        <em>No output yet...</em>
+    </div>
+
+</div>
+
+<script>
+    function executeVulnerableCode() {
+        const input = document.getElementById('userInput').value;
+        document.getElementById('outputArea').innerHTML = input;
+    }
+
+
+    function executeSecureCode() {
+        const input = document.getElementById('userInput').value;
+        const safeInput = jsShield.sanitize(input);
+        document.getElementById('outputArea').innerHTML = safeInput;
+    }
+</script>
+
+</body>
+</html>
