@@ -14,8 +14,12 @@ class JSShield {
         let isThreat = false;
 
         this.threatSignatures.forEach(regex => {
+
+            regex.lastIndex = 0;
+
             if (regex.test(input)) {
                 isThreat = true;
+
                 console.error("[JS-SHIELD] ALERT: DOM XSS injection detected!");
                 console.warn("[JS-SHIELD] Blocked payload:", input);
             }
@@ -27,7 +31,7 @@ class JSShield {
     sanitize(input) {
         if (typeof input !== 'string') return input;
 
-        this.analyzeThreat(input);
+        const threat = this.analyzeThreat(input);
 
         const map = {
             '&': '&amp;',
@@ -40,7 +44,9 @@ class JSShield {
 
         const reg = /[&<>"'/]/g;
 
-        return input.replace(reg, (match) => map[match]);
+        const cleaned = input.replace(reg, (match) => map[match]);
+
+        return cleaned;
     }
 }
 

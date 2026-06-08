@@ -19,23 +19,20 @@
     <select id="payloadSelector" onchange="loadPayload()">
 
         <option value="<img src='x' onerror='alert(`DOM XSS`)'>">
-            Image onerror Injection
+            IMG onerror (classic DOM XSS)
         </option>
 
-        <option value="<svg onload='alert(`SVG XSS`)'></svg>">
-            SVG onload Injection
+
+        <option value="<a href='javascript:alert(`XSS`)'>Click Me</a>">
+            javascript: protocol injection
         </option>
 
-        <option value="<h1 style='color:red'>Injected HTML</h1>">
-            HTML Injection
+        <option value="<script>alert(`XSS`)</script>">
+            Script tag injection
         </option>
 
-        <option value="<button onclick='alert(`Button Click`)'>Click Me</button>">
-            Event Handler Injection
-        </option>
-
-        <option value="<marquee>Injected Content</marquee>">
-            DOM Manipulation
+        <option value="<h1 style='color:red'>HTML Injection (no execution)</h1>">
+            HTML Injection (non-XSS)
         </option>
 
     </select>
@@ -76,12 +73,15 @@
 
     function executeVulnerableCode() {
         const input = document.getElementById('userInput').value;
+
         document.getElementById('outputArea').innerHTML = input;
     }
 
     function executeSecureCode() {
         const input = document.getElementById('userInput').value;
+
         const safeInput = jsShield.sanitize(input);
+
         document.getElementById('outputArea').innerHTML = safeInput;
     }
 </script>
