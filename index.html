@@ -5,7 +5,6 @@
     <title>JS-Shield Demo</title>
 
     <link rel="stylesheet" href="style.css">
-
     <script src="js-shield.js"></script>
 </head>
 
@@ -15,13 +14,41 @@
 
     <h2>DOM XSS Vulnerability Demo</h2>
 
-    <label>Enter XSS payload:</label>
+    <label>Select a payload:</label>
+
+    <select id="payloadSelector" onchange="loadPayload()">
+
+        <option value="<img src='x' onerror='alert(`DOM XSS`)'>">
+            Image onerror Injection
+        </option>
+
+        <option value="<svg onload='alert(`SVG XSS`)'></svg>">
+            SVG onload Injection
+        </option>
+
+        <option value="<h1 style='color:red'>Injected HTML</h1>">
+            HTML Injection
+        </option>
+
+        <option value="<button onclick='alert(`Button Click`)'>Click Me</button>">
+            Event Handler Injection
+        </option>
+
+        <option value="<marquee>Injected Content</marquee>">
+            DOM Manipulation
+        </option>
+
+    </select>
+
+    <br><br>
+
+    <label>Payload:</label>
 
     <input
-    type="text"
-    id="userInput"
-    value="&lt;img src='x.jpg' onerror='alert(&quot;DOM XSS&quot;)'&gt;"
->
+        type="text"
+        id="userInput"
+        value="<img src='x' onerror='alert(`DOM XSS`)'>"
+    >
 
     <div class="buttons">
 
@@ -42,11 +69,15 @@
 </div>
 
 <script>
+    function loadPayload() {
+        const selector = document.getElementById("payloadSelector");
+        document.getElementById("userInput").value = selector.value;
+    }
+
     function executeVulnerableCode() {
         const input = document.getElementById('userInput').value;
         document.getElementById('outputArea').innerHTML = input;
     }
-
 
     function executeSecureCode() {
         const input = document.getElementById('userInput').value;
